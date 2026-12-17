@@ -1,0 +1,76 @@
+{
+  "game": {
+    "height": 8,
+    "width": 8,
+    "max_ticks": 800,
+    "respawn_delay": 0,
+    "initial_placement": "frontier"
+  },
+  "canvas_shape": [
+    8,
+    8
+  ],
+  "experiment": {
+    "decision_strategy": "feedback",
+    "reward_mode": "team",
+    "team_signal": "terminal",
+    "capture_weight": 1.0,
+    "area_weight": 1.0,
+    "win_reward": 1.0,
+    "loss_reward": -1.0,
+    "draw_reward": 0.0,
+    "include_terminal_reward": false,
+    "gap_weight": 0.015625,
+    "reward_signal_mask": [
+      0,
+      1,
+      1
+    ],
+    "observation_window_size": 15,
+    "randomize_observation_rotation": false,
+    "tile_encoding": {
+      "outside": 0,
+      "friendly": 1,
+      "enemy": -1,
+      "friendly_agents": [
+        2,
+        3,
+        4
+      ],
+      "enemy_agents": [
+        -2,
+        -3,
+        -4
+      ]
+    }
+  },
+  "training": {
+    "seed": 7,
+    "num_envs": 8,
+    "rollout_ticks": 64,
+    "updates": null,
+    "learning_rate": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "epochs": 4,
+    "minibatch_size": 256,
+    "clip": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "eval_every": 25,
+    "validation_seed": 100000,
+    "validation_pairs": 8,
+    "hide_teammates": false,
+    "opponents": [
+      "random",
+      "expand"
+    ],
+    "sender_prediction_coef": 0.0,
+    "backpropagate_messages": true,
+    "architecture": "raw",
+    "completed_games": 480
+  },
+  "policy_parameters": 30618,
+  "torch": "2.14.0",
+  "numpy": "2.4.0"
+}

@@ -1,0 +1,170 @@
+{
+  "game": {
+    "height": 8,
+    "width": 8,
+    "max_ticks": 800,
+    "respawn_delay": 0,
+    "initial_placement": "frontier"
+  },
+  "checkpoints": {
+    "gap0": {
+      "gap_weight": 0.0,
+      "update": 592,
+      "initial_sha256": "66d9212681ac3e9e7eb96c84024ea5ce85edbe8f33b4306922a368eeb78531be",
+      "sha256": "51f53c1993585319fc9a9a79b80d9c77ef0046eb40c0937c455c5153c5df6957"
+    },
+    "gap1over64": {
+      "gap_weight": 0.015625,
+      "update": 388,
+      "initial_sha256": "e0615439d4cc01ecc8465e20d46e763c8fc1d443ab7cf25f2bdeda5edfdfc8ac",
+      "sha256": "e307dbd9cb783b3214b02d5a89256a689058bfab7c673dfd0513dbf7dd407780"
+    }
+  },
+  "identical_initial_tensors": true,
+  "rows": [
+    {
+      "seed": 43008,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        41,
+        23
+      ]
+    },
+    {
+      "seed": 43008,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        35,
+        29
+      ]
+    },
+    {
+      "seed": 43009,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        40,
+        24
+      ]
+    },
+    {
+      "seed": 43009,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        35,
+        29
+      ]
+    },
+    {
+      "seed": 43010,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        30,
+        34
+      ]
+    },
+    {
+      "seed": 43010,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        35,
+        29
+      ]
+    },
+    {
+      "seed": 43011,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        30,
+        34
+      ]
+    },
+    {
+      "seed": 43011,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        35,
+        29
+      ]
+    },
+    {
+      "seed": 43012,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        29,
+        35
+      ]
+    },
+    {
+      "seed": 43012,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        34,
+        30
+      ]
+    },
+    {
+      "seed": 43013,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        36,
+        28
+      ]
+    },
+    {
+      "seed": 43013,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        30,
+        34
+      ]
+    },
+    {
+      "seed": 43014,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        42,
+        22
+      ]
+    },
+    {
+      "seed": 43014,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        33,
+        31
+      ]
+    },
+    {
+      "seed": 43015,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        38,
+        26
+      ]
+    },
+    {
+      "seed": 43015,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        42,
+        22
+      ]
+    }
+  ]
+}

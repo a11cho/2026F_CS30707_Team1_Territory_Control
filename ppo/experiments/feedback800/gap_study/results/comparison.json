@@ -1,0 +1,165 @@
+{
+  "weights": {
+    "gap0": 0.0,
+    "gap1over64": 0.015625
+  },
+  "training_config_without_gap_weight": {
+    "game": {
+      "height": 8,
+      "width": 8,
+      "max_ticks": 800,
+      "respawn_delay": 0,
+      "initial_placement": "frontier"
+    },
+    "canvas_shape": [
+      8,
+      8
+    ],
+    "experiment": {
+      "decision_strategy": "feedback",
+      "reward_mode": "team",
+      "team_signal": "terminal",
+      "capture_weight": 1.0,
+      "area_weight": 1.0,
+      "win_reward": 1.0,
+      "loss_reward": -1.0,
+      "draw_reward": 0.0,
+      "include_terminal_reward": false,
+      "reward_signal_mask": [
+        0,
+        1,
+        1
+      ],
+      "observation_window_size": 15,
+      "randomize_observation_rotation": false,
+      "tile_encoding": {
+        "outside": 0,
+        "friendly": 1,
+        "enemy": -1,
+        "friendly_agents": [
+          2,
+          3,
+          4
+        ],
+        "enemy_agents": [
+          -2,
+          -3,
+          -4
+        ]
+      }
+    },
+    "training": {
+      "seed": 7,
+      "num_envs": 8,
+      "rollout_ticks": 64,
+      "updates": null,
+      "learning_rate": 0.0003,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "epochs": 4,
+      "minibatch_size": 256,
+      "clip": 0.2,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "eval_every": 25,
+      "validation_seed": 100000,
+      "validation_pairs": 8,
+      "hide_teammates": false,
+      "opponents": [
+        "random",
+        "expand"
+      ],
+      "sender_prediction_coef": 0.0,
+      "backpropagate_messages": true,
+      "architecture": "raw",
+      "completed_games": 480
+    },
+    "policy_parameters": 30618,
+    "torch": "2.14.0",
+    "numpy": "2.4.0"
+  },
+  "search_seeds": [
+    43008,
+    43009,
+    43010,
+    43011,
+    43012,
+    43013,
+    43014,
+    43015
+  ],
+  "duel": {
+    "gap0": {
+      "games": 16,
+      "wins": 12,
+      "draws": 0,
+      "losses": 4,
+      "win_rate": 0.75,
+      "match_score": 0.75,
+      "mean_territory_margin_tiles": 6.625
+    },
+    "duration": {
+      "mean_ticks": 800,
+      "min_ticks": 800,
+      "max_ticks": 800,
+      "games_at_limit": 16
+    }
+  },
+  "search_differences": {
+    "4": {
+      "win_rate": {
+        "gap1over64_minus_gap0": 0.0,
+        "paired_interval_95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 20000
+      },
+      "cover_attempts_per_order": {
+        "gap1over64_minus_gap0": 0.03826311353469184,
+        "paired_interval_95": [
+          -0.03876051805964294,
+          0.08768861730165602
+        ],
+        "valid_replicates": 20000
+      },
+      "cover_success": {
+        "gap1over64_minus_gap0": 0.3509661977621803,
+        "paired_interval_95": [
+          -0.4196272568433314,
+          0.5584429011848366
+        ],
+        "valid_replicates": 20000
+      }
+    },
+    "2": {
+      "win_rate": {
+        "gap1over64_minus_gap0": 0.0,
+        "paired_interval_95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 20000
+      },
+      "cover_attempts_per_order": {
+        "gap1over64_minus_gap0": -0.021257061639091218,
+        "paired_interval_95": [
+          -0.03377513609270055,
+          -0.010868729270547266
+        ],
+        "valid_replicates": 20000
+      },
+      "cover_success": {
+        "gap1over64_minus_gap0": -0.26691348517608027,
+        "paired_interval_95": [
+          -0.4168768920282543,
+          -0.14023013697107833
+        ],
+        "valid_replicates": 20000
+      }
+    }
+  },
+  "bootstrap_seed": 20261203,
+  "bootstrap_replicates": 20000,
+  "visit_heatmap_max": 42.0
+}

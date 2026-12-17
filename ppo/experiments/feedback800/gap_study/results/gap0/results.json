@@ -1,0 +1,683 @@
+{
+  "checkpoints": {
+    "7": {
+      "path": "seed7/latest.pt",
+      "updates": 592,
+      "sha256": "51f53c1993585319fc9a9a79b80d9c77ef0046eb40c0937c455c5153c5df6957",
+      "env_ticks": 297429,
+      "completed_games": 480
+    }
+  },
+  "training_game": {
+    "height": 8,
+    "width": 8,
+    "max_ticks": 800,
+    "respawn_delay": 0,
+    "initial_placement": "frontier"
+  },
+  "evaluation_game": {
+    "height": 8,
+    "width": 8,
+    "max_ticks": 800,
+    "respawn_delay": 0,
+    "initial_placement": "frontier"
+  },
+  "same_state_visibility": {
+    "overall": {
+      "games": 128,
+      "team_action_changed": {
+        "count": 72275,
+        "opportunities": 101724,
+        "rate": 0.7105009633911368,
+        "seed_block_95_interval": [
+          0.690819714095271,
+          0.7304296875
+        ]
+      },
+      "agent_action_changed": {
+        "count": 137730,
+        "opportunities": 305172,
+        "rate": 0.45131925602610984,
+        "seed_block_95_interval": [
+          0.42997008512585383,
+          0.4716710611979167
+        ]
+      },
+      "agent_action_changed_with_choice": {
+        "count": 137730,
+        "opportunities": 304823,
+        "rate": 0.45183598350518167
+      },
+      "mean_tv": 0.22158881944577594
+    },
+    "duration": {
+      "mean_ticks": 794.71875,
+      "min_ticks": 124,
+      "max_ticks": 800,
+      "games_at_limit": 127
+    },
+    "by_training_seed": {
+      "7": {
+        "games": 128,
+        "team_action_changed": {
+          "count": 72275,
+          "opportunities": 101724,
+          "rate": 0.7105009633911368
+        },
+        "agent_action_changed": {
+          "count": 137730,
+          "opportunities": 305172,
+          "rate": 0.45131925602610984
+        },
+        "agent_action_changed_with_choice": {
+          "count": 137730,
+          "opportunities": 304823,
+          "rate": 0.45183598350518167
+        },
+        "mean_tv": 0.22158881944577594
+      }
+    },
+    "by_opponent": {
+      "aggressive": {
+        "games": 32,
+        "team_action_changed": {
+          "count": 17121,
+          "opportunities": 25600,
+          "rate": 0.6687890625
+        },
+        "agent_action_changed": {
+          "count": 33192,
+          "opportunities": 76800,
+          "rate": 0.4321875
+        },
+        "agent_action_changed_with_choice": {
+          "count": 33192,
+          "opportunities": 76606,
+          "rate": 0.43328198835600346
+        },
+        "mean_tv": 0.18959882565924394
+      },
+      "defend": {
+        "games": 32,
+        "team_action_changed": {
+          "count": 17617,
+          "opportunities": 25600,
+          "rate": 0.6881640625
+        },
+        "agent_action_changed": {
+          "count": 34494,
+          "opportunities": 76800,
+          "rate": 0.449140625
+        },
+        "agent_action_changed_with_choice": {
+          "count": 34494,
+          "opportunities": 76799,
+          "rate": 0.4491464732613706
+        },
+        "mean_tv": 0.22755339708625494
+      },
+      "expand": {
+        "games": 32,
+        "team_action_changed": {
+          "count": 16239,
+          "opportunities": 24924,
+          "rate": 0.6515406836783822
+        },
+        "agent_action_changed": {
+          "count": 31595,
+          "opportunities": 74772,
+          "rate": 0.4225512223827101
+        },
+        "agent_action_changed_with_choice": {
+          "count": 31595,
+          "opportunities": 74618,
+          "rate": 0.42342330268835937
+        },
+        "mean_tv": 0.18650806951327845
+      },
+      "random": {
+        "games": 32,
+        "team_action_changed": {
+          "count": 21298,
+          "opportunities": 25600,
+          "rate": 0.831953125
+        },
+        "agent_action_changed": {
+          "count": 38449,
+          "opportunities": 76800,
+          "rate": 0.5006380208333333
+        },
+        "agent_action_changed_with_choice": {
+          "count": 38449,
+          "opportunities": 76800,
+          "rate": 0.5006380208333333
+        },
+        "mean_tv": 0.2817686344714214
+      }
+    }
+  },
+  "lookahead4": {
+    "overall": {
+      "games": 16,
+      "wins": 0,
+      "draws": 0,
+      "losses": 16,
+      "win_rate": 0.0,
+      "match_score": 0.0,
+      "mean_territory_margin_tiles": -55.25
+    },
+    "duration": {
+      "mean_ticks": 728.625,
+      "min_ticks": 202,
+      "max_ticks": 800,
+      "games_at_limit": 13
+    },
+    "by_training_seed": {
+      "7": {
+        "games": 16,
+        "wins": 0,
+        "draws": 0,
+        "losses": 16,
+        "win_rate": 0.0,
+        "match_score": 0.0,
+        "mean_territory_margin_tiles": -55.25
+      }
+    },
+    "same_state_visibility": {
+      "games": 16,
+      "team_action_changed": {
+        "count": 7820,
+        "opportunities": 11658,
+        "rate": 0.6707840109795848
+      },
+      "agent_action_changed": {
+        "count": 14833,
+        "opportunities": 34974,
+        "rate": 0.424115056899411
+      },
+      "agent_action_changed_with_choice": {
+        "count": 14833,
+        "opportunities": 34728,
+        "rate": 0.42711932734393
+      },
+      "mean_tv": 0.1773990128925777
+    },
+    "cooperation": {
+      "raw": {
+        "cover_success": {
+          "count": 976,
+          "opportunities": 2003,
+          "rate": 0.4872690963554668
+        },
+        "cover_attempts_per_order": {
+          "count": 1258,
+          "opportunities": 34974,
+          "rate": 0.03596957740035455
+        },
+        "focus_attempts_per_order": {
+          "count": 56,
+          "opportunities": 34974,
+          "rate": 0.0016011894550237318
+        },
+        "decisive_focus": {
+          "count": 2,
+          "opportunities": 39,
+          "rate": 0.05128205128205128
+        },
+        "focus_events": 28,
+        "shared_front_coverage": {
+          "count": 557,
+          "opportunities": 741,
+          "rate": 0.7516869095816464
+        },
+        "movement_success": {
+          "count": 9424,
+          "opportunities": 12862,
+          "rate": 0.7327009796299175
+        },
+        "allied_collision": {
+          "count": 144,
+          "opportunities": 12862,
+          "rate": 0.011195770486705022
+        },
+        "necessary_joint_capture": {
+          "count": 2,
+          "opportunities": 9835,
+          "rate": 0.00020335536349771224
+        },
+        "deaths_per_game": 640.75,
+        "respawns_per_game": 639.6875,
+        "scenes": {
+          "breakthrough": {
+            "count": 2,
+            "opportunities": 39,
+            "rate": 0.05128205128205128
+          },
+          "cover": {
+            "count": 976,
+            "opportunities": 2003,
+            "rate": 0.4872690963554668
+          },
+          "capture_entry": {
+            "count": 119,
+            "opportunities": 3953,
+            "rate": 0.03010371869466228
+          },
+          "yield_move": {
+            "count": 265,
+            "opportunities": 14386,
+            "rate": 0.018420686778812735
+          },
+          "split_targets": {
+            "count": 586,
+            "opportunities": 1201,
+            "rate": 0.48792672772689427
+          },
+          "cooldown_rotation": {
+            "count": 178,
+            "opportunities": 1695,
+            "rate": 0.10501474926253687
+          },
+          "role_switch": {
+            "count": 3,
+            "opportunities": 63,
+            "rate": 0.047619047619047616
+          },
+          "chain_move": {
+            "count": 264,
+            "opportunities": 14380,
+            "rate": 0.018358831710709317
+          },
+          "conflicting_proposals": {
+            "count": 1,
+            "opportunities": 6,
+            "rate": 0.16666666666666666
+          },
+          "role_split": {
+            "count": 38,
+            "opportunities": 190,
+            "rate": 0.2
+          }
+        }
+      },
+      "lookahead4": {
+        "cover_success": {
+          "count": 168,
+          "opportunities": 389,
+          "rate": 0.4318766066838046
+        },
+        "cover_attempts_per_order": {
+          "count": 540,
+          "opportunities": 34974,
+          "rate": 0.01544004117344313
+        },
+        "focus_attempts_per_order": {
+          "count": 52,
+          "opportunities": 34974,
+          "rate": 0.0014868187796648938
+        },
+        "decisive_focus": {
+          "count": 8,
+          "opportunities": 80,
+          "rate": 0.1
+        },
+        "focus_events": 26,
+        "shared_front_coverage": {
+          "count": 736,
+          "opportunities": 934,
+          "rate": 0.7880085653104925
+        },
+        "movement_success": {
+          "count": 15463,
+          "opportunities": 16599,
+          "rate": 0.9315621422977288
+        },
+        "allied_collision": {
+          "count": 0,
+          "opportunities": 16599,
+          "rate": 0.0
+        },
+        "necessary_joint_capture": {
+          "count": 8,
+          "opportunities": 10277,
+          "rate": 0.0007784372871460543
+        },
+        "deaths_per_game": 140.3125,
+        "respawns_per_game": 140.25,
+        "scenes": {
+          "breakthrough": {
+            "count": 8,
+            "opportunities": 80,
+            "rate": 0.1
+          },
+          "cover": {
+            "count": 168,
+            "opportunities": 389,
+            "rate": 0.4318766066838046
+          },
+          "capture_entry": {
+            "count": 282,
+            "opportunities": 1157,
+            "rate": 0.24373379429559205
+          },
+          "yield_move": {
+            "count": 213,
+            "opportunities": 6691,
+            "rate": 0.031833806605888505
+          },
+          "split_targets": {
+            "count": 278,
+            "opportunities": 352,
+            "rate": 0.7897727272727273
+          },
+          "cooldown_rotation": {
+            "count": 432,
+            "opportunities": 2010,
+            "rate": 0.21492537313432836
+          },
+          "role_switch": {
+            "count": 1,
+            "opportunities": 5,
+            "rate": 0.2
+          },
+          "chain_move": {
+            "count": 213,
+            "opportunities": 6691,
+            "rate": 0.031833806605888505
+          },
+          "role_split": {
+            "count": 22,
+            "opportunities": 70,
+            "rate": 0.3142857142857143
+          }
+        }
+      }
+    },
+    "search_settings": {
+      "engine_commit": "c70ef5a040c7129d359e47565f6a57faa1cc404b",
+      "reference_commit": "ee338443749f30be8aaf7c70d97338a97ba3d1aa",
+      "reference_sha256": {
+        "__init__.py": "e3a0ab2fee0d0a173eb0f75b697185e5938bd5db91b98811f654c0be52d29161",
+        "search.py": "d5f5080f6163eb3d100ed976f5948f881d67d4ede7dfac67bb2a88f979d72554",
+        "search_lookahead.py": "646ad8c3df30a438a4f448e5bde1e3b07a6535eb66ede0ac29b5cdf4fad75a6b",
+        "state.py": "3db5da11691631d8b408c7e79e20d89a487ba9ec790275f024e62fa4fd5e9cc0",
+        "teacher.py": "b65c822f5bce4f432934b5d9fce60f3dadd0eaff0a75a69bde49a5f93a9f8386"
+      },
+      "depth": 4,
+      "root_budget": {
+        "candidates": 20,
+        "replies": 5,
+        "exploration": 0.0,
+        "worst_reply_weight": 0.2,
+        "lookahead_candidates": 5
+      },
+      "child_candidates": 4,
+      "child_replies": 2,
+      "child_lookahead_candidates": 2,
+      "discount": 0.8,
+      "force_entry": true
+    }
+  },
+  "lookahead2": {
+    "overall": {
+      "games": 16,
+      "wins": 0,
+      "draws": 0,
+      "losses": 16,
+      "win_rate": 0.0,
+      "match_score": 0.0,
+      "mean_territory_margin_tiles": -56.875
+    },
+    "duration": {
+      "mean_ticks": 646.25,
+      "min_ticks": 62,
+      "max_ticks": 800,
+      "games_at_limit": 12
+    },
+    "by_training_seed": {
+      "7": {
+        "games": 16,
+        "wins": 0,
+        "draws": 0,
+        "losses": 16,
+        "win_rate": 0.0,
+        "match_score": 0.0,
+        "mean_territory_margin_tiles": -56.875
+      }
+    },
+    "same_state_visibility": {
+      "games": 16,
+      "team_action_changed": {
+        "count": 6787,
+        "opportunities": 10340,
+        "rate": 0.6563829787234042
+      },
+      "agent_action_changed": {
+        "count": 13311,
+        "opportunities": 31020,
+        "rate": 0.429110251450677
+      },
+      "agent_action_changed_with_choice": {
+        "count": 13311,
+        "opportunities": 30738,
+        "rate": 0.4330470427483896
+      },
+      "mean_tv": 0.179744653982488
+    },
+    "cooperation": {
+      "raw": {
+        "cover_success": {
+          "count": 811,
+          "opportunities": 1777,
+          "rate": 0.4563871693866066
+        },
+        "cover_attempts_per_order": {
+          "count": 1063,
+          "opportunities": 31020,
+          "rate": 0.034268214055448096
+        },
+        "focus_attempts_per_order": {
+          "count": 48,
+          "opportunities": 31020,
+          "rate": 0.0015473887814313346
+        },
+        "decisive_focus": {
+          "count": 0,
+          "opportunities": 22,
+          "rate": 0.0
+        },
+        "focus_events": 24,
+        "shared_front_coverage": {
+          "count": 499,
+          "opportunities": 680,
+          "rate": 0.7338235294117647
+        },
+        "movement_success": {
+          "count": 7993,
+          "opportunities": 11668,
+          "rate": 0.6850359958861845
+        },
+        "allied_collision": {
+          "count": 152,
+          "opportunities": 11668,
+          "rate": 0.013027082619129242
+        },
+        "necessary_joint_capture": {
+          "count": 0,
+          "opportunities": 8696,
+          "rate": 0.0
+        },
+        "deaths_per_game": 560.9375,
+        "respawns_per_game": 559.4375,
+        "scenes": {
+          "breakthrough": {
+            "count": 0,
+            "opportunities": 22,
+            "rate": 0.0
+          },
+          "cover": {
+            "count": 811,
+            "opportunities": 1777,
+            "rate": 0.4563871693866066
+          },
+          "capture_entry": {
+            "count": 91,
+            "opportunities": 3596,
+            "rate": 0.025305895439377085
+          },
+          "yield_move": {
+            "count": 211,
+            "opportunities": 13068,
+            "rate": 0.016146311600857055
+          },
+          "split_targets": {
+            "count": 468,
+            "opportunities": 1236,
+            "rate": 0.3786407766990291
+          },
+          "cooldown_rotation": {
+            "count": 126,
+            "opportunities": 1339,
+            "rate": 0.09410007468259896
+          },
+          "role_switch": {
+            "count": 4,
+            "opportunities": 101,
+            "rate": 0.039603960396039604
+          },
+          "chain_move": {
+            "count": 211,
+            "opportunities": 13064,
+            "rate": 0.016151255358236374
+          },
+          "conflicting_proposals": {
+            "count": 0,
+            "opportunities": 4,
+            "rate": 0.0
+          },
+          "role_split": {
+            "count": 60,
+            "opportunities": 270,
+            "rate": 0.2222222222222222
+          }
+        }
+      },
+      "lookahead2": {
+        "cover_success": {
+          "count": 180,
+          "opportunities": 416,
+          "rate": 0.4326923076923077
+        },
+        "cover_attempts_per_order": {
+          "count": 627,
+          "opportunities": 31020,
+          "rate": 0.02021276595744681
+        },
+        "focus_attempts_per_order": {
+          "count": 16,
+          "opportunities": 31020,
+          "rate": 0.0005157962604771116
+        },
+        "decisive_focus": {
+          "count": 2,
+          "opportunities": 50,
+          "rate": 0.04
+        },
+        "focus_events": 8,
+        "shared_front_coverage": {
+          "count": 670,
+          "opportunities": 899,
+          "rate": 0.7452725250278087
+        },
+        "movement_success": {
+          "count": 13072,
+          "opportunities": 14993,
+          "rate": 0.8718735409857934
+        },
+        "allied_collision": {
+          "count": 0,
+          "opportunities": 14993,
+          "rate": 0.0
+        },
+        "necessary_joint_capture": {
+          "count": 2,
+          "opportunities": 9151,
+          "rate": 0.00021855534914217025
+        },
+        "deaths_per_game": 126.4375,
+        "respawns_per_game": 126.4375,
+        "scenes": {
+          "breakthrough": {
+            "count": 2,
+            "opportunities": 50,
+            "rate": 0.04
+          },
+          "cover": {
+            "count": 180,
+            "opportunities": 416,
+            "rate": 0.4326923076923077
+          },
+          "capture_entry": {
+            "count": 325,
+            "opportunities": 1067,
+            "rate": 0.3045923149015933
+          },
+          "yield_move": {
+            "count": 168,
+            "opportunities": 5430,
+            "rate": 0.030939226519337018
+          },
+          "split_targets": {
+            "count": 198,
+            "opportunities": 268,
+            "rate": 0.7388059701492538
+          },
+          "cooldown_rotation": {
+            "count": 400,
+            "opportunities": 1852,
+            "rate": 0.2159827213822894
+          },
+          "role_switch": {
+            "count": 0,
+            "opportunities": 2,
+            "rate": 0.0
+          },
+          "chain_move": {
+            "count": 168,
+            "opportunities": 5430,
+            "rate": 0.030939226519337018
+          },
+          "role_split": {
+            "count": 14,
+            "opportunities": 65,
+            "rate": 0.2153846153846154
+          }
+        }
+      }
+    },
+    "search_settings": {
+      "engine_commit": "c70ef5a040c7129d359e47565f6a57faa1cc404b",
+      "reference_commit": "ee338443749f30be8aaf7c70d97338a97ba3d1aa",
+      "reference_sha256": {
+        "__init__.py": "e3a0ab2fee0d0a173eb0f75b697185e5938bd5db91b98811f654c0be52d29161",
+        "search.py": "d5f5080f6163eb3d100ed976f5948f881d67d4ede7dfac67bb2a88f979d72554",
+        "search_lookahead.py": "646ad8c3df30a438a4f448e5bde1e3b07a6535eb66ede0ac29b5cdf4fad75a6b",
+        "state.py": "3db5da11691631d8b408c7e79e20d89a487ba9ec790275f024e62fa4fd5e9cc0",
+        "teacher.py": "b65c822f5bce4f432934b5d9fce60f3dadd0eaff0a75a69bde49a5f93a9f8386"
+      },
+      "depth": 2,
+      "root_budget": {
+        "candidates": 20,
+        "replies": 5,
+        "exploration": 0.0,
+        "worst_reply_weight": 0.2,
+        "lookahead_candidates": 5
+      },
+      "child_candidates": 4,
+      "child_replies": 2,
+      "child_lookahead_candidates": 0,
+      "discount": 0.8,
+      "force_entry": true
+    }
+  }
+}

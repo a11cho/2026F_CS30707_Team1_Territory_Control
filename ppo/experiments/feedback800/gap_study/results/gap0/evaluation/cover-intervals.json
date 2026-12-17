@@ -1,0 +1,112 @@
+{
+  "resampling_unit": "Evaluation seed, paired across colors, training checkpoints, teams and depths",
+  "evaluation_seeds": [
+    43008,
+    43009,
+    43010,
+    43011,
+    43012,
+    43013,
+    43014,
+    43015
+  ],
+  "fixed_training_seeds": [
+    7
+  ],
+  "bootstrap_seed": 20261203,
+  "replicates": 20000,
+  "matchups": {
+    "4": {
+      "raw": {
+        "cover_attempts_per_order": {
+          "count": 1258,
+          "opportunities": 34974,
+          "rate": 0.03596957740035455,
+          "percentile_interval_95": [
+            0.025104900078230567,
+            0.054957379991027365
+          ],
+          "valid_replicates": 20000
+        },
+        "cover_success": {
+          "count": 976,
+          "opportunities": 2003,
+          "rate": 0.4872690963554668,
+          "percentile_interval_95": [
+            0.35276073619631904,
+            0.6346922462030375
+          ],
+          "valid_replicates": 20000
+        }
+      },
+      "lookahead4": {
+        "cover_attempts_per_order": {
+          "count": 540,
+          "opportunities": 34974,
+          "rate": 0.01544004117344313,
+          "percentile_interval_95": [
+            0.013841757456688695,
+            0.017249757045675412
+          ],
+          "valid_replicates": 20000
+        },
+        "cover_success": {
+          "count": 168,
+          "opportunities": 389,
+          "rate": 0.4318766066838046,
+          "percentile_interval_95": [
+            0.383883694120661,
+            0.48157913374086775
+          ],
+          "valid_replicates": 20000
+        }
+      }
+    },
+    "2": {
+      "raw": {
+        "cover_attempts_per_order": {
+          "count": 1063,
+          "opportunities": 31020,
+          "rate": 0.034268214055448096,
+          "percentile_interval_95": [
+            0.02701212789415656,
+            0.04388466413181242
+          ],
+          "valid_replicates": 20000
+        },
+        "cover_success": {
+          "count": 811,
+          "opportunities": 1777,
+          "rate": 0.4563871693866066,
+          "percentile_interval_95": [
+            0.37601760199270295,
+            0.5527723615448266
+          ],
+          "valid_replicates": 20000
+        }
+      },
+      "lookahead2": {
+        "cover_attempts_per_order": {
+          "count": 627,
+          "opportunities": 31020,
+          "rate": 0.02021276595744681,
+          "percentile_interval_95": [
+            0.014172198925833863,
+            0.030103027741693846
+          ],
+          "valid_replicates": 20000
+        },
+        "cover_success": {
+          "count": 180,
+          "opportunities": 416,
+          "rate": 0.4326923076923077,
+          "percentile_interval_95": [
+            0.36363636363636365,
+            0.48638132295719844
+          ],
+          "valid_replicates": 20000
+        }
+      }
+    }
+  }
+}
