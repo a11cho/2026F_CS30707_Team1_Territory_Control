@@ -1,72 +1,72 @@
-# 8×8 Raw Feedback PPO의 영역 보상 비교
+# Comparing Territory Rewards for Raw Feedback PPO on an 8×8 Map
 
-두 조건을 시드 7에서 처음부터 학습했다. 각 조건은 최대 800틱인 경기 480개를 마쳤다. 초기 파라미터 텐서를 대조해 같은 시작점을 확인했다. 세 에이전트는 raw actor–critic과 feedback MLP 30,618개 파라미터를 공유한다.
+We trained both models from scratch with seed 7. Each model completed 480 games with a limit of 800 ticks per game. We compared the initial parameter tensors to verify that both models started with identical weights. Within each team, all three agents share the 30,618 parameters of the raw actor–critic and the feedback MLP.
 
-## 보상 계수
+## Territory reward weights
 
-- **0**은 승·무·패의 종료 보상 `+1 / 0 / −1`만 받는 기준이다.
-- **1/64**는 동일한 종료 보상에 매 틱 전이 후 `(아군 점령 칸 − 상대 점령 칸) / 64`를 더한다. 8×8 맵 전체 칸 수로 나누므로 중간 보상 항의 틱당 범위는 [−1, 1]이다. 학습에서 이 항은 할인율 γ=0.995로 여러 틱에 걸쳐 누적된다.
+- **0** is the baseline. The team receives only a terminal reward of `+1 / 0 / −1` for a win, draw, or loss, respectively.
+- **1/64** uses the same terminal rewards and adds `(tiles controlled by our team − tiles controlled by the opponent) / 64` after each tick's state transition. Dividing by the total number of tiles on the 8×8 map keeps this per-tick reward in [−1, 1]. During training, these rewards accumulate across ticks with a discount factor of γ = 0.995.
 
-7개 계수를 비교한 파일럿에서 1/64와 1/2048의 두 학습 시드 개발 점수가 21.48%로 같았다. 평균 종료 영역 격차가 1/64에서 더 높았다(−39.22칸 대 −39.88칸). 독립 평가에서 1/64의 경기 점수는 22.27%, 0은 17.19%였다. 차이는 +5.08%p였고 평가 시드 재표본 추출 95% 구간은 [−4.69, +15.23]%p였다. 이 순위와 맵 크기에 따른 정규화를 근거로 1/64를 이번 비교에 포함했다.
+In a pilot study of seven weights, 1/64 and 1/2048 tied at a development score of 21.48% across two training seeds. The mean final territory margin was higher for 1/64 (−39.22 vs. −39.88 tiles). In an independent evaluation, the match score was 22.27% for 1/64 and 17.19% for 0. The difference was +5.08 percentage points (pp), with a 95% bootstrap interval of [−4.69, +15.23] pp obtained by resampling evaluation seeds. We selected 1/64 for this comparison because it ranked well in the pilot and normalizes the territory margin by map size.
 
-## 탐색 상대 대전
+## Matches against search opponents
 
-각 모델은 같은 8개 평가 시드에서 양 진영으로 플레이했다. 탐색전 64경기, 제안 가림용 256경기, 두 모델 맞대결 16경기로 최종 평가는 총 336경기다. 탐색 깊이는 4틱과 2틱이며, 모든 경기의 시간 상한은 800틱이다.
+Each model played on both sides using the same eight evaluation seeds. The final evaluation comprised 336 games, including 64 against search opponents, 256 for the proposal masking analysis, and 16 head-to-head games between the two models. The search opponents looked ahead 4 or 2 ticks. All games had an 800-tick limit.
 
-| 탐색 깊이 | 계수 | 승·무·패 | 승률 | 영역 격차 (칸) | 평균 종료 틱 | 800틱 도달 | 엄호 시도율 | 엄호 성공률 |
+| Lookahead depth | Weight | W–D–L | Win rate | Mean final territory margin (tiles) | Mean game length (ticks) | Games at 800 ticks | Cover attempt rate | Cover success rate |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4틱 | 0 | 0·0·16 | 0.00% | -55.25 | 728.62 | 13 | 3.60% (1,258/34,974) | 48.73% (976/2,003) |
-| 4틱 | 1/64 | 0·0·16 | 0.00% | -63.50 | 116.75 | 1 | 7.42% (416/5,604) | 83.82% (399/476) |
-| 2틱 | 0 | 0·0·16 | 0.00% | -56.88 | 646.25 | 12 | 3.43% (1,063/31,020) | 45.64% (811/1,777) |
-| 2틱 | 1/64 | 0·0·16 | 0.00% | -64.00 | 67.25 | 0 | 1.30% (42/3,228) | 18.95% (18/95) |
+| 4 ticks | 0 | 0·0·16 | 0.00% | -55.25 | 728.62 | 13 | 3.60% (1,258/34,974) | 48.73% (976/2,003) |
+| 4 ticks | 1/64 | 0·0·16 | 0.00% | -63.50 | 116.75 | 1 | 7.42% (416/5,604) | 83.82% (399/476) |
+| 2 ticks | 0 | 0·0·16 | 0.00% | -56.88 | 646.25 | 12 | 3.43% (1,063/31,020) | 45.64% (811/1,777) |
+| 2 ticks | 1/64 | 0·0·16 | 0.00% | -64.00 | 67.25 | 0 | 1.30% (42/3,228) | 18.95% (18/95) |
 
-엄호 시도율은 살아 있는 적이 인접한 아군 점유 칸으로 향한 공격 명령을 전체 팀 명령으로 나눈다. 엄호 성공률은 대응 가능한 아군이 충분한 실제 피격 기회에서 칸을 지키고 위협받은 아군이 생존한 비율이다.
+The cover attempt rate is the fraction of all team orders that direct an attack at a tile occupied by an ally and adjacent to a living enemy. The cover success rate considers only attacks on allied tiles where enough teammates could respond. It measures how often the team held the tile and the threatened ally survived.
 
-![탐색전 승률, 영역 격차, 엄호 시도율, 엄호 성공률](figures/search-outcomes.svg)
+![Win rate, territory margin, cover attempt rate, and cover success rate against search opponents](figures/search-outcomes.svg)
 
-| 탐색 깊이 | 지표 | 1/64 − 0 (%p) | 짝지은 95% 구간 (%p) |
+| Lookahead depth | Metric | 1/64 − 0 (pp) | Paired 95% bootstrap interval (pp) |
 | --- | --- | ---: | ---: |
-| 4틱 | 승률 | +0.00 | [+0.00, +0.00] |
-| 4틱 | 엄호 시도율 | +3.83 | [-3.88, +8.77] |
-| 4틱 | 엄호 성공률 | +35.10 | [-41.96, +55.84] |
-| 2틱 | 승률 | +0.00 | [+0.00, +0.00] |
-| 2틱 | 엄호 시도율 | -2.13 | [-3.38, -1.09] |
-| 2틱 | 엄호 성공률 | -26.69 | [-41.69, -14.02] |
+| 4 ticks | Win rate | +0.00 | [+0.00, +0.00] |
+| 4 ticks | Cover attempt rate | +3.83 | [-3.88, +8.77] |
+| 4 ticks | Cover success rate | +35.10 | [-41.96, +55.84] |
+| 2 ticks | Win rate | +0.00 | [+0.00, +0.00] |
+| 2 ticks | Cover attempt rate | -2.13 | [-3.38, -1.09] |
+| 2 ticks | Cover success rate | -26.69 | [-41.69, -14.02] |
 
-같은 평가 시드의 두 진영과 두 모델 결과를 묶어 20,000번 재표본 추출했다. 구간은 학습 시드 7의 두 체크포인트에 대한 평가 변동성을 나타낸다. 두 조건의 관측 승률이 0이면 승률 차이는 모든 재표본에서 0%p다.
+We drew 20,000 bootstrap samples of evaluation seeds, keeping the results for both sides and both models together within each seed. The intervals reflect evaluation variability for the two checkpoints trained with seed 7. Since both models had an observed win rate of zero, the win rate difference was 0 pp in every bootstrap sample.
 
-## 두 모델 맞대결
+## Head-to-head matches
 
-같은 탐색전 시드와 양 진영에서 계수 **0 기준 12·0·4**였다. 계수 0 팀의 평균 종료 영역 격차는 +6.62칸, 평균 종료 시점은 800.00틱이었다. 두 팀 모두 같은 틱에 제안을 먼저 제출하고 자기 팀의 제안을 받아 최종 행동을 정했다.
+The models played each other on both sides using the same seeds as in the search evaluation. The **weight 0 baseline recorded 12 wins, 0 draws, and 4 losses**. Its mean final territory margin was +6.62 tiles, and the mean game length was 800.00 ticks. Within each tick, agents on both teams first submitted proposals, then used their own team's proposals to choose their final actions.
 
-## 같은 상태의 제안 가림
+## Masking teammate proposals in the same state
 
-동일 체크포인트·상태·본인 제안·행동 마스크에서 팀원 두 명의 제안만 가려 최종 행동을 다시 계산했다. 조건별로 시드 681000–681015와 양 진영을 사용해 random, expand, aggressive, defend를 각 32경기 상대했다. 각 모델은 실제로 방문한 자기 경기 상태에서 측정했다.
+We recomputed each agent's final action after masking only its two teammates' proposals. We kept the checkpoint, game state, agent's own proposal, and action mask fixed. Each model played 32 games against each of four opponents (`random`, `expand`, `aggressive`, and `defend`), covering both sides for seeds 681000–681015. We measured each model's response to masking on the states it visited in its own games.
 
-| 계수 | 한 명 이상 행동 변화 틱 | 개별 행동 변화 | 선택지 2개 이상에서 개별 변화 | 평균 총변동 거리 |
+| Weight | Ticks with at least one action change | Individual actions changed | Individual actions changed with ≥2 available actions | Mean total variation distance |
 | --- | ---: | ---: | ---: | ---: |
 | 0 | 71.05% (72,275/101,724) | 45.13% (137,730/305,172) | 45.18% (137,730/304,823) | 0.2216 |
 | 1/64 | 26.36% (14,270/54,144) | 11.50% (18,684/162,432) | 11.79% (18,684/158,460) | 0.0465 |
 
-![팀원 제안 가림에 따른 최종 행동 변화율](figures/proposal-masking.svg)
+![How often final actions changed when teammate proposals were masked](figures/proposal-masking.svg)
 
-막대는 평가 시드별로 두 진영과 네 상대를 묶어 재표본 추출한 95% 구간이다.
+Error bars show 95% bootstrap intervals. We resampled evaluation seeds, keeping both sides and all four opponents together within each seed.
 
-## 학습 곡선
+## Learning curves
 
-8개 환경에서 한 번에 최대 64틱을 수집했다. 완결 경기 수를 고정했으므로 환경 틱과 업데이트 수는 조건마다 달랐다. 검증 점수는 같은 시드에서 random·expand를 상대해 승리 1점, 무승부 0.5점으로 계산했다. 보상에 따라 가치 함수가 맞추는 표적이 달라지므로 가치 MSE는 조건별 학습 추세와 함께 읽는다.
+We collected up to 64 ticks per rollout in each of eight environments. Because we fixed the number of completed games, the total number of environment ticks and updates varied between models. For validation, both models faced `random` and `expand` on the same seeds, earning 1 point per win and 0.5 per draw. The reward weight changes the targets that the value function learns to predict, so interpret the value function's mean squared error (MSE) in the context of each model's training trajectory.
 
-| 계수 | 학습 환경 틱 | 업데이트 | 최종 검증 점수 | 마지막 3회 검증 범위 |
+| Weight | Training environment ticks | Updates | Final validation score | Score range over the last 3 validations |
 | --- | ---: | ---: | ---: | ---: |
-| 0 | 297,429 | 592 | 14.06% | 3.12%~15.62% |
-| 1/64 | 192,791 | 388 | 46.88% | 40.62%~46.88% |
+| 0 | 297,429 | 592 | 14.06% | 3.12%–15.62% |
+| 1/64 | 192,791 | 388 | 46.88% | 40.62%–46.88% |
 
-![정책 손실, 가치 손실, 엔트로피, KL, 검증 곡선](figures/learning-curves.svg)
+![Learning curves for policy loss, value loss, entropy, approximate KL divergence, and validation performance](figures/learning-curves.svg)
 
-## 개별 그래프와 히트맵
+## Individual plots and heatmaps
 
-방문 히트맵 8개는 모두 0~42회/칸/경기의 공통 색상 범위를 적용했다. 진영을 정렬해 각 팀의 시작 영역을 왼쪽에 두었다. 그림의 w는 PPO의 영역 보상 계수다. 경기가 길수록 방문 횟수가 누적될 기회가 늘어난다.
+All eight visitation heatmaps use the same color scale, from 0 to 42 visits per tile per game. We oriented each map so that the team's starting territory appears on the left. In the figures, w denotes the PPO territory reward weight. Longer games allow more visits to accumulate.
 
-- [계수 0의 전체 협력 지표와 개별 SVG](gap0/report.md)
-- [계수 1/64의 전체 협력 지표와 개별 SVG](gap1over64/report.md)
-- [짝지은 지표 차이와 공통 설정](comparison.json) · [모델 간 경기별 결과](duel.json)
+- [All cooperation metrics and individual SVG plots for weight 0](gap0/report.md)
+- [All cooperation metrics and individual SVG plots for weight 1/64](gap1over64/report.md)
+- [Paired metric differences and shared settings](comparison.json) · [Game-by-game head-to-head results](duel.json)
