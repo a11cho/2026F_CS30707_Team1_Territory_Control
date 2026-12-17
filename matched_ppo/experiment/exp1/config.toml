@@ -1,0 +1,36 @@
+[game]
+height = 8
+width = 8
+max_ticks = 800
+initial_placement = "frontier"
+respawn_delay = 0
+
+[training]
+seed = 7
+episodes = 480
+environments = 8
+rollout_ticks = 64
+checkpoint_every = 20
+threads = 1
+
+[reward]
+win = 1.0
+draw = 0.0
+loss = -1.0
+
+[model]
+hidden = 128
+entity_hidden = 32
+
+[ppo]
+learning_rate = 0.0003
+adam_epsilon = 0.00001
+gamma = 0.995
+gae_lambda = 0.95
+epochs = 4
+minibatch_size = 256
+clip = 0.2
+entropy_coef = 0.01
+value_coef = 0.5
+max_grad_norm = 0.5
+
