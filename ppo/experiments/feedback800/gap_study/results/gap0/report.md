@@ -1,97 +1,97 @@
-# 8×8 Raw 통신 PPO · 800틱 학습과 평가
+# Training and Evaluating Raw Feedback PPO on an 8×8 Map with an 800-Tick Limit
 
-시드 7에서 경기 상한 800틱으로 처음부터 학습해 **완결 경기 480개**에서 종료했다. 실제 수집량은 297,429 환경 틱이고 업데이트는 592회였다. 8개 환경에서 한 업데이트당 최대 64틱을 수집하며, 종료 예산에 따라 환경이 빠지는 롤아웃은 짧게 마쳤다.
+We trained the model from scratch with seed 7 and an 800-tick limit per game. Training ended after **480 completed games**, totaling 297,429 environment ticks and 592 updates. For each update, we collected up to 64 ticks from each of eight environments. As we approached the game limit, we shortened rollouts whenever we reduced the number of active environments.
 
-학습 상대는 경기마다 `random`과 `expand`에서 균등하게 뽑았다. 학습 팀은 경기마다 진영을 번갈아 맡았다. 중간 틱의 보상은 0이다. 종료 틱에는 승·무·패에 따라 1·0·−1을 더했다. Adam 학습률은 0.0003, ε는 1e−5로 고정했다.
+For each training game, we chose `random` or `expand` with equal probability. The training team switched sides after every game. The team received a reward of 0 on every nonterminal tick. On the final tick, we added 1 for a win, 0 for a draw, or −1 for a loss. We fixed the Adam learning rate at 0.0003 and ε at 1e−5.
 
-세 에이전트가 raw actor–critic과 제안 처리 MLP의 파라미터 30,618개를 공유한다. 제안은 두 번째 행동 제출 전에 팀원에게 전달된다. 지도학습 없이 PPO를 사용하고, 수신자의 손실은 straight-through gradient를 통해 송신자의 제안 확률에 전달된다.
+All three agents share the 30,618 parameters of the raw actor–critic and the feedback MLP that processes proposals. Agents receive their teammates' proposals before submitting their final actions in the second round. We used PPO without supervised learning. A straight-through estimator propagates gradients from each receiver's loss back to the sender's proposal probabilities.
 
-## 탐색 상대 대전
+## Matches against search opponents
 
-시드 7의 최종 체크포인트와 평가 시드 43008–43015를 사용했다. 각 시드를 두 진영으로 한 번씩 적용해 깊이별 16경기를 평가했다. 각 경기의 상한은 800틱이다.
+We evaluated the final checkpoint from training seed 7 using evaluation seeds 43008–43015. For each seed, the model played once on each side, for a total of 16 games per lookahead depth. Each game had an 800-tick limit.
 
-| 상대 | PPO 승·무·패 | PPO 승률 | 영역 격차 (칸) | 평균 종료 틱 | 800틱 도달 |
+| Opponent | PPO W–D–L | PPO win rate | Mean final territory margin (tiles) | Mean game length (ticks) | Games at 800 ticks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 4틱 탐색 | 0·0·16 | 0.00% | -55.25 | 728.62 | 13 |
-| 2틱 탐색 | 0·0·16 | 0.00% | -56.88 | 646.25 | 12 |
+| 4-tick search | 0·0·16 | 0.00% | -55.25 | 728.62 | 13 |
+| 2-tick search | 0·0·16 | 0.00% | -56.88 | 646.25 | 12 |
 
-### 엄호
+### Cover
 
-| 대전 | 정책 | 시도율 | 성공률 |
+| Lookahead depth | Policy | Cover attempt rate | Cover success rate |
 | --- | --- | ---: | ---: |
-| 4틱 | Raw PPO | 3.60% (1,258/34,974) | 48.73% (976/2,003) |
-| 4틱 | 탐색기 | 1.54% (540/34,974) | 43.19% (168/389) |
-| 2틱 | Raw PPO | 3.43% (1,063/31,020) | 45.64% (811/1,777) |
-| 2틱 | 탐색기 | 2.02% (627/31,020) | 43.27% (180/416) |
+| 4 ticks | Raw PPO | 3.60% (1,258/34,974) | 48.73% (976/2,003) |
+| 4 ticks | Search agent | 1.54% (540/34,974) | 43.19% (168/389) |
+| 2 ticks | Raw PPO | 3.43% (1,063/31,020) | 45.64% (811/1,777) |
+| 2 ticks | Search agent | 2.02% (627/31,020) | 43.27% (180/416) |
 
-엄호 시도율은 살아 있는 적이 인접한 아군 점유 칸으로 향한 아군 공격 명령 수를 전체 팀 명령 수로 나눈 값이다. 성공률은 실제 공격받았으며 대응 가능한 인접 아군이 충분한 칸 중, 아군의 반격으로 칸을 지키고 위협받은 아군이 생존한 비율이다.
+The cover attempt rate is the fraction of all team orders that direct an attack at a tile occupied by an ally and adjacent to a living enemy. The cover success rate considers only tiles that came under attack and had enough adjacent allies available to respond. It measures how often an allied counterattack held the tile and the threatened ally survived.
 
-![엄호 시도율](figures/cover-attempt-rate.svg)
+![Cover attempt rate](figures/cover-attempt-rate.svg)
 
-![엄호 성공률](figures/cover-success-rate.svg)
+![Cover success rate](figures/cover-success-rate.svg)
 
-오차 막대는 같은 평가 시드의 두 진영 결과를 하나로 묶어 20,000번 재표본 추출한 95% 백분위 구간이다.
+Error bars show 95% percentile bootstrap intervals. We drew 20,000 bootstrap samples of evaluation seeds, keeping the results for both sides together within each seed.
 
-| 협력 지표 | 4틱전 PPO | 4틱 탐색기 | 2틱전 PPO | 2틱 탐색기 |
+| Cooperation metric | PPO vs. 4-tick search | 4-tick search agent | PPO vs. 2-tick search | 2-tick search agent |
 | --- | ---: | ---: | ---: | ---: |
-| 집중 공격 돌파 | 5.13% (2/39) | 10.00% (8/80) | 0.00% (0/22) | 4.00% (2/50) |
-| 점령 후 진입 | 3.01% (119/3,953) | 24.37% (282/1,157) | 2.53% (91/3,596) | 30.46% (325/1,067) |
-| 연쇄 이동 양보 | 1.84% (264/14,380) | 3.18% (213/6,691) | 1.62% (211/13,064) | 3.09% (168/5,430) |
-| 공격 목표 분담 | 48.79% (586/1,201) | 78.98% (278/352) | 37.86% (468/1,236) | 73.88% (198/268) |
-| 쿨다운 교대 | 10.50% (178/1,695) | 21.49% (432/2,010) | 9.41% (126/1,339) | 21.60% (400/1,852) |
-| 역할 전환 | 4.76% (3/63) | 20.00% (1/5) | 3.96% (4/101) | 0.00% (0/2) |
-| 집중 공격 참여 | 0.16% (56/34,974) | 0.15% (52/34,974) | 0.15% (48/31,020) | 0.05% (16/31,020) |
-| 결정적 집중 공격 | 5.13% (2/39) | 10.00% (8/80) | 0.00% (0/22) | 4.00% (2/50) |
-| 전선 공동 방문 | 75.17% (557/741) | 78.80% (736/934) | 73.38% (499/680) | 74.53% (670/899) |
-| 필요했던 공동 점령 | 0.02% (2/9,835) | 0.08% (8/10,277) | 0.00% (0/8,696) | 0.02% (2/9,151) |
-| 이동 성공 | 73.27% (9,424/12,862) | 93.16% (15,463/16,599) | 68.50% (7,993/11,668) | 87.19% (13,072/14,993) |
-| 아군 이동 충돌 | 1.12% (144/12,862) | 0.00% (0/16,599) | 1.30% (152/11,668) | 0.00% (0/14,993) |
+| Breakthrough by focused attack | 5.13% (2/39) | 10.00% (8/80) | 0.00% (0/22) | 4.00% (2/50) |
+| Entry after capture | 3.01% (119/3,953) | 24.37% (282/1,157) | 2.53% (91/3,596) | 30.46% (325/1,067) |
+| Yielding to enable a chain of moves | 1.84% (264/14,380) | 3.18% (213/6,691) | 1.62% (211/13,064) | 3.09% (168/5,430) |
+| Splitting attack targets | 48.79% (586/1,201) | 78.98% (278/352) | 37.86% (468/1,236) | 73.88% (198/268) |
+| Rotation during cooldown | 10.50% (178/1,695) | 21.49% (432/2,010) | 9.41% (126/1,339) | 21.60% (400/1,852) |
+| Role switching | 4.76% (3/63) | 20.00% (1/5) | 3.96% (4/101) | 0.00% (0/2) |
+| Participation in focused attacks | 0.16% (56/34,974) | 0.15% (52/34,974) | 0.15% (48/31,020) | 0.05% (16/31,020) |
+| Decisive focused attacks | 5.13% (2/39) | 10.00% (8/80) | 0.00% (0/22) | 4.00% (2/50) |
+| Frontline tiles visited by multiple agents | 75.17% (557/741) | 78.80% (736/934) | 73.38% (499/680) | 74.53% (670/899) |
+| Captures requiring multiple attackers | 0.02% (2/9,835) | 0.08% (8/10,277) | 0.00% (0/8,696) | 0.02% (2/9,151) |
+| Successful moves | 73.27% (9,424/12,862) | 93.16% (15,463/16,599) | 68.50% (7,993/11,668) | 87.19% (13,072/14,993) |
+| Movement collisions between allies | 1.12% (144/12,862) | 0.00% (0/16,599) | 1.30% (152/11,668) | 0.00% (0/14,993) |
 
-## 같은 상태의 팀원 제안 가림
+## Masking teammate proposals in the same state
 
-평가 시드 681000–681015, 두 진영, 네 상대 정책에서 총 128경기를 진행했다. 각 틱의 상태·체크포인트·행동 마스크·1차 제안을 고정하고 팀원 두 명의 제안만 가려 최종 행동 argmax를 다시 계산했다.
+We played 128 games across evaluation seeds 681000–681015, both sides, and four opponent policies. At each tick, we kept the game state, checkpoint, action mask, and initial proposals fixed. We then masked only the two teammates' proposals and recomputed each agent's final action by taking the argmax of its action probabilities.
 
-| 지표 | 결과 |
+| Metric | Result |
 | --- | ---: |
-| 한 명 이상 행동이 바뀐 틱 | 71.05% (72,275/101,724) |
-| 개별 행동이 바뀐 결정 | 45.13% (137,730/305,172) |
-| 선택지 두 개 이상에서의 개별 변화율 | 45.18% (137,730/304,823) |
-| 평균 총변동 거리 | 0.2216 |
+| Ticks with at least one action change | 71.05% (72,275/101,724) |
+| Individual actions changed | 45.13% (137,730/305,172) |
+| Individual actions changed with at least two available actions | 45.18% (137,730/304,823) |
+| Mean total variation distance | 0.2216 |
 
-| 상대 | 한 명 이상 행동이 바뀐 틱 | 개별 행동이 바뀐 결정 |
+| Opponent | Ticks with at least one action change | Individual actions changed |
 | --- | ---: | ---: |
 | aggressive | 66.88% (17,121/25,600) | 43.22% (33,192/76,800) |
 | defend | 68.82% (17,617/25,600) | 44.91% (34,494/76,800) |
 | expand | 65.15% (16,239/24,924) | 42.26% (31,595/74,772) |
 | random | 83.20% (21,298/25,600) | 50.06% (38,449/76,800) |
-| 4틱 탐색 | 67.08% (7,820/11,658) | 42.41% (14,833/34,974) |
-| 2틱 탐색 | 65.64% (6,787/10,340) | 42.91% (13,311/31,020) |
+| 4-tick search | 67.08% (7,820/11,658) | 42.41% (14,833/34,974) |
+| 2-tick search | 65.64% (6,787/10,340) | 42.91% (13,311/31,020) |
 
-## 방문 히트맵
+## Visitation heatmaps
 
-탐색전 32경기에서 초기 위치·새 칸 도착·관측된 부활을 세 에이전트에 대해 합산했다. 파랑 팀의 지도를 좌우로 반전해 아군 시작 영역을 왼쪽에 맞췄다. 네 지도는 0~42회/칸/경기의 공통 색상 범위를 사용한다.
+Across 32 games against search opponents, we counted starting positions, arrivals on new tiles, and observed respawns for all three agents on each team. We flipped the blue team's map horizontally so that each team's starting territory appears on the left. All four heatmaps use the same color scale, from 0 to 42 visits per tile per game.
 
-### 4틱 탐색전
+### Matches against 4-tick search
 
-| Raw PPO | 탐색기 |
+| Raw PPO | Search agent |
 | --- | --- |
-| ![Raw PPO](figures/visit-heatmap-4tick-ppo.svg) | ![탐색기](figures/visit-heatmap-4tick-search.svg) |
+| ![Raw PPO](figures/visit-heatmap-4tick-ppo.svg) | ![Search agent](figures/visit-heatmap-4tick-search.svg) |
 
-### 2틱 탐색전
+### Matches against 2-tick search
 
-| Raw PPO | 탐색기 |
+| Raw PPO | Search agent |
 | --- | --- |
-| ![Raw PPO](figures/visit-heatmap-2tick-ppo.svg) | ![탐색기](figures/visit-heatmap-2tick-search.svg) |
+| ![Raw PPO](figures/visit-heatmap-2tick-ppo.svg) | ![Search agent](figures/visit-heatmap-2tick-search.svg) |
 
-## 학습 손실과 고정 검증
+## Training losses and validation on fixed seeds
 
-가치 손실 중앙값은 첫 50회 업데이트에서 0.0029, 마지막 50회에서 0.0022였다. `random`과 `expand`를 상대한 최종 고정 검증 경기 점수는 14.06%였다. 손실 그래프의 진한 선은 최근 25회 업데이트의 이동 중앙값이다.
+Median value loss was 0.0029 over the first 50 updates and 0.0022 over the last 50. The final validation match score against `random` and `expand` on fixed seeds was 14.06%. The dark line in each loss plot shows the rolling median over the most recent 25 updates.
 
-![학습 곡선과 검증](figures/loss-and-validation.svg)
+![Learning curves and validation results](figures/loss-and-validation.svg)
 
-## 개별 SVG
+## Individual SVG plots
 
-- [학습·검증 종합](figures/loss-and-validation.svg)
+- [Training and validation overview](figures/loss-and-validation.svg)
 - [Policy loss](figures/policy-loss.svg)
 - [Value loss (MSE)](figures/value-loss.svg)
 - [Approximate KL](figures/approximate-kl.svg)
@@ -100,13 +100,13 @@
 - [Validation territory margin (tiles)](figures/validation-territory-margin.svg)
 - [Cover attempt rate](figures/cover-attempt-rate.svg)
 - [Cover success rate](figures/cover-success-rate.svg)
-- [4틱전 PPO 방문](figures/visit-heatmap-4tick-ppo.svg)
-- [4틱전 탐색기 방문](figures/visit-heatmap-4tick-search.svg)
-- [2틱전 PPO 방문](figures/visit-heatmap-2tick-ppo.svg)
-- [2틱전 탐색기 방문](figures/visit-heatmap-2tick-search.svg)
+- [PPO visits against 4-tick search](figures/visit-heatmap-4tick-ppo.svg)
+- [Visits by the 4-tick search agent](figures/visit-heatmap-4tick-search.svg)
+- [PPO visits against 2-tick search](figures/visit-heatmap-2tick-ppo.svg)
+- [Visits by the 2-tick search agent](figures/visit-heatmap-2tick-search.svg)
 
-## 원자료
+## Source data
 
-- [평가 집계와 체크포인트 해시](results.json)
-- [엄호율 95% 구간](evaluation/cover-intervals.json) · [방문 배열](evaluation/visit-heatmap-data.json)
-- [4틱전](evaluation/search4/) · [2틱전](evaluation/search2/) · [제안 가림](evaluation/final/)
+- [Aggregated evaluation results and checkpoint hash](results.json)
+- [95% intervals for cover attempt and success rates](evaluation/cover-intervals.json) · [Visit count arrays](evaluation/visit-heatmap-data.json)
+- [Matches against 4-tick search](evaluation/search4/) · [Matches against 2-tick search](evaluation/search2/) · [Proposal masking](evaluation/final/)
