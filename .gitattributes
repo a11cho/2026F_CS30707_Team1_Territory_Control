@@ -1,0 +1,3 @@
+# The evaluator verifies these Python sources by SHA-256 before playing Lookahead.
+lookahead/engine/**/*.py text eol=lf
+lookahead/reference/**/*.py text eol=lf

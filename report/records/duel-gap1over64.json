@@ -1,0 +1,168 @@
+{
+  "checkpoints": {
+    "vanilla": "cd5612afa93ab790aac912b32a420072151916d0c595a7f1ff165ad89a0f4d06",
+    "sequential": "4b5762db68ed6ddc6321013915972b8018dc96c3fa0a0a399d08a6fbfae513a3"
+  },
+  "rows": [
+    {
+      "seed": 43008,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        36,
+        28
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43008,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        17,
+        47
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43009,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        27,
+        37
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43009,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        36,
+        28
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43010,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        29,
+        35
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43010,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        33,
+        31
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43011,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        39,
+        25
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43011,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        36,
+        28
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43012,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        36,
+        28
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43012,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        31,
+        33
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43013,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        29,
+        35
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43013,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        27,
+        37
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43014,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        20,
+        44
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43014,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        40,
+        24
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43015,
+      "side": "red",
+      "ticks": 800,
+      "final_tiles": [
+        28,
+        36
+      ],
+      "opponent": "sequential"
+    },
+    {
+      "seed": 43015,
+      "side": "blue",
+      "ticks": 800,
+      "final_tiles": [
+        34,
+        30
+      ],
+      "opponent": "sequential"
+    }
+  ]
+}
